@@ -1,5 +1,6 @@
 // Selectors
 const productRow = document.querySelector("#productsContainer");
+const cartBadge = document.querySelector("#cartBadge");
 
 // Vars
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -136,4 +137,14 @@ function addToCart(index) {
   alert(`تم إضافة ${selectedProduct.name} إلى (Cart) بنجاح!`);
 
   localStorage.setItem("cart", JSON.stringify(cart));
+
+  updateCartBadge();
 }
+// دا العداد بتاع ال cart ..
+function updateCartBadge() {
+  if (cartBadge) {
+    cartBadge.innerText = cart.length;
+  }
+}
+
+updateCartBadge();

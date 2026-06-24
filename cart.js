@@ -1,9 +1,16 @@
 // Selectors
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 const cartRow = document.querySelector("#cartContainer");
+const cartBadge = document.querySelector("#cartBadge");
 
 const displayCart = () => {
   cartRow.innerHTML = "";
+
+  if (cart.length === 0) {
+    cartRow.innerHTML = `<h3 class="text-center text-muted my-5">Your cart is currently empty.. 🛒</h3>`;
+    if (cartBadge) cartBadge.innerText = "0";
+    return;
+  }
 
   cart.forEach((element, index) => {
     cartRow.innerHTML += `
@@ -57,6 +64,7 @@ const displayCart = () => {
           </div>
     `;
   });
+  updateCartBadge();
 };
 
 // Deleted cart
@@ -66,6 +74,13 @@ function deleteCart(index) {
   localStorage.setItem("cart", JSON.stringify(cart));
   alert(`تمت ازالة المنتج ${selectedCart.name} بنجاح.`);
   displayCart();
+}
+
+// دا العداد بتاع ال cart ..
+function updateCartBadge() {
+  if (cartBadge) {
+    cartBadge.innerText = cart.length;
+  }
 }
 
 displayCart();
